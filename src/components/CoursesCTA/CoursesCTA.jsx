@@ -48,7 +48,7 @@ const featuredCourses = [
 function CoursesCTA() {
   return (
     <section
-      id="courses"
+      id="coursesCTA"
       className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">

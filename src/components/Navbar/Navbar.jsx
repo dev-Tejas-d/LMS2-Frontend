@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import logo from "../../assets/logo.png";
 import { Button } from "@/components/ui/button";
+import { AuthContext } from "@/Context/AuthProvider";
 
 const navLinks = [
-  { label: "Courses", href: "#courses" },
+  { label: "Courses", href: "/courses" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -13,6 +14,22 @@ const navLinks = [
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { userState, setUserState } = useContext(AuthContext);
+
+  const handleLogout = async () => {
+    try {
+      const logout = await fetch("http://localhost:3000/api/users/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+      const logoutRes = await logout.json();
+      if (logoutRes.success) {
+        setUserState(false);
+      }
+    } catch (err) {
+      console.log("ERROR");
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/85 backdrop-blur-md">
@@ -25,33 +42,33 @@ function Navbar() {
           />
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-1 md:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {navLinks.map((item) => (
+            <Link to={item.href}>
             <Button
               key={item.label}
               variant="ghost"
               size="sm"
               className="text-muted-foreground hover:text-foreground"
-              nativeButton={false}
-              render={<a href={item.href} />}
+              nativeButton={false}  
             >
               {item.label}
             </Button>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="sm">
-            Sign in
-          </Button>
-          <Button
-            size="sm"
-            nativeButton={false}
-            render={<a href="#courses" />}
-          >
+          <Link to="/login">
+            {userState ? (
+              <Button onClick={() => handleLogout()} className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition">LOGOUT</Button>
+            ) : (
+              <Button variant="outline" className="w-full">
+                Sign in
+              </Button>
+            )}
+          </Link>
+          <Button size="sm" nativeButton={false} render={<a href="#courses" />}>
             Get started
           </Button>
         </div>
@@ -96,10 +113,7 @@ function Navbar() {
               className="w-full"
               nativeButton={false}
               render={
-                <a
-                  href="#courses"
-                  onClick={() => setMobileMenuOpen(false)}
-                />
+                <a href="#courses" onClick={() => setMobileMenuOpen(false)} />
               }
             >
               Get started

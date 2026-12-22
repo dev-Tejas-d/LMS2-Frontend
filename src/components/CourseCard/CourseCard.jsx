@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 
 function CourseCard({
   title = "Modern Frontend Engineering",
@@ -21,6 +22,7 @@ function CourseCard({
   lessons = 24,
   rating = "4.9",
   icon: CoverIcon = Layers,
+  id
 }) {
   return (
     <Card className="flex h-full flex-col justify-between pt-0 transition-shadow duration-200 hover:shadow-lg">
@@ -30,7 +32,10 @@ function CourseCard({
             <CoverIcon className="size-6" />
           </div>
           <div className="absolute top-4 left-4">
-            <Badge variant="outline" className="bg-background/85 backdrop-blur-xs">
+            <Badge
+              variant="outline"
+              className="bg-background/85 backdrop-blur-xs"
+            >
               {category}
             </Badge>
           </div>
@@ -68,10 +73,12 @@ function CourseCard({
         <span className="text-xs font-medium text-muted-foreground">
           {level}
         </span>
-        <Button size="sm" className="ml-auto">
-          View Course
-          <ArrowRight data-icon="inline-end" />
-        </Button>
+        <Link to={"/course/" + id}>
+          <Button size="sm" className="ml-auto">
+            View Course
+            <ArrowRight data-icon="inline-end" />
+          </Button>
+        </Link>
       </CardFooter>
     </Card>
   );
