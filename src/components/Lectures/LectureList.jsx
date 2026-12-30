@@ -11,7 +11,6 @@ function LectureList({ lecture, index }) {
       <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-semibold text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         {String(index + 1).padStart(2, "0")}
       </div>
-
       {/* Lecture Details */}
       <div className="min-w-0 flex-1">
         <h3 className="truncate text-sm font-semibold sm:text-base">

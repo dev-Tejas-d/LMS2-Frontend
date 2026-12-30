@@ -17,7 +17,8 @@ import { Link } from "react-router-dom";
 export function LoginCard() {
   const [email, setEmail] = useState("");
   const [pass, setPass] = useState("");
-  const { userState, setUserState } = useContext(AuthContext);
+  const { userState, setUserState, userId, setUserId } =
+    useContext(AuthContext);
 
   const handleLogin = async ({ email, password }) => {
     try {
@@ -34,9 +35,11 @@ export function LoginCard() {
       });
 
       const data = await response.json();
+      console.log(data);
       if (data.success) {
         setUserState(true);
-      }else{
+        setUserId(data.id);
+      } else {
         setUserState(false);
       }
     } catch (error) {

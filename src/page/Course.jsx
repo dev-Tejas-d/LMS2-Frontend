@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar/Navbar";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { useParams } from "react-router-dom";
 import {
   BookOpen,
@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Lecture from "@/components/Lectures/Lecture";
+import AuthProvider from "@/Context/AuthProvider";
 
 function Course() {
   const { id } = useParams();
